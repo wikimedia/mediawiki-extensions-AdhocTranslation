@@ -9,7 +9,7 @@
 	"url": "https://en.wiki.bluespice.com/wiki/Reference:AdhocTranslation",
 	"descriptionmsg": "adhoctranslation-desc",
 	"requires": {
-		"MediaWiki": ">= 1.43.0"
+		"MediaWiki": ">= 1.47.0"
 	},
 	"MessagesDirs": {
 		"AdhocTranslation": "i18n"
