@@ -119,7 +119,7 @@ class PageTranslatorTest extends TestCase {
 		}
 	}
 
-	public function provideShouldTranslate() {
+	public static function provideShouldTranslate() {
 		return [
 			[
 				'userOptionLang' => 'de',
