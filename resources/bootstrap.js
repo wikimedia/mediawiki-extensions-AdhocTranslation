@@ -47,9 +47,14 @@ ext.adhocTranslation.Translator.prototype.translate = function ( e ) {
 			this.state = 'ready';
 			this.showMessage( 'error', mw.msg( 'adhoctranslation-ui-error' ) );
 		}
-	} ).fail( () => {
+	} ).fail( ( xhr ) => {
 		this.state = 'ready';
-		this.showMessage( 'info', mw.msg( 'adhoctranslation-ui-error' ) );
+		// 413 comes either from the translation service (relayed by the REST endpoint)
+		// or from the web server itself, if the submitted content exceeds its body size limit
+		const message = xhr.status === 413 ?
+			mw.msg( 'adhoctranslation-content-too-long' ) :
+			mw.msg( 'adhoctranslation-ui-error' );
+		this.showMessage( 'error', message );
 	} );
 };
 

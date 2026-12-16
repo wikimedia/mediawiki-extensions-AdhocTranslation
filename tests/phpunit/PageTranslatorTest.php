@@ -158,6 +158,62 @@ class PageTranslatorTest extends TestCase {
 	}
 
 	/**
+	 * @param int $httpCode
+	 * @param string $expectedError
+	 * @return void
+	 * @covers       \MediaWiki\Extension\AdhocTranslation\PageTranslator::getTranslationFromText
+	 * @dataProvider provideGetTranslationFromTextHttpErrors
+	 */
+	public function testGetTranslationFromTextHttpErrors( int $httpCode, string $expectedError ) {
+		$uolMock = $this->createMock( UserOptionsLookup::class );
+		$uolMock->method( 'getOption' )->willReturn( 'de' );
+
+		$deeplMock = $this->createMock( DeepLTranslator::class );
+		$deeplMock->method( 'isConfigured' )->willReturn( true );
+		$deeplMock->method( 'getSupportedLanguages' )->willReturn( Status::newGood( [
+			(object)[ 'language' => 'EN', 'supports_formality' => false ],
+			(object)[ 'language' => 'DE', 'supports_formality' => true ],
+		] ) );
+		// Mimics what MWHttpRequest returns for an HTTP error response
+		$deeplMock->method( 'translateText' )->willReturn(
+			Status::newFatal( 'http-bad-status', (string)$httpCode, 'Error reason' )
+		);
+
+		$languageFactoryMock = $this->getLanguageFactoryMock();
+		$titleMock = $this->createMock( Title::class );
+		$titleMock->method( 'getPageLanguage' )->willReturn( $languageFactoryMock->getLanguage( 'en' ) );
+		$cacheMock = $this->createMock( BagOStuff::class );
+		$cacheMock->method( 'makeKey' )->willReturn( 'test' );
+
+		$translator = new PageTranslator(
+			$deeplMock,
+			$cacheMock,
+			$uolMock,
+			$languageFactoryMock->getLanguage( 'en' ),
+			$languageFactoryMock
+		);
+
+		$status = $translator->getTranslationFromText(
+			'dummy', $titleMock, $this->createMock( UserIdentity::class )
+		);
+		$this->assertFalse( $status->isOK() );
+		$this->assertTrue( $status->hasMessage( $expectedError ) );
+	}
+
+	public static function provideGetTranslationFromTextHttpErrors() {
+		return [
+			'request too large' => [
+				'httpCode' => 413,
+				'expectedError' => 'adhoctranslation-content-too-long'
+			],
+			'other HTTP error is passed through' => [
+				'httpCode' => 500,
+				'expectedError' => 'http-bad-status'
+			],
+		];
+	}
+
+	/**
 	 * @return RevisionRenderer|MockObject
 	 */
 	protected function getRevisionRendererMock() {
