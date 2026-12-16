@@ -15,5 +15,6 @@
 	"adhoctranslation-ui-translated": "Der angezeigte Inhalt wurde automatisch übersetzt",
 	"adhoctranslation-ui-error": "Beim Übersetzen ist ein Fehler aufgetreten",
 	"adhoctranslation-ui-original": "Originaltext anzeigen",
-	"adhoctranslation-not-configured": "AdHocTranslation ist nicht konfiguriert"
+	"adhoctranslation-not-configured": "AdHocTranslation ist nicht konfiguriert",
+	"adhoctranslation-content-too-long": "Der Inhalt dieser Seite ist zu lang, um übersetzt zu werden"
 }
