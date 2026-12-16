@@ -50,7 +50,9 @@ class TranslatePageHandler extends SimpleHandler {
 		$text = $body['content'];
 		$status = $this->translator->getTranslationFromText( $text, $title, RequestContext::getMain()->getUser() );
 		if ( !$status->isOK() ) {
-			return $this->getResponseFactory()->createJson( [ 'error' => $status->getErrors() ], 400 );
+			$response = $this->getResponseFactory()->createJson( [ 'error' => $status->getErrors() ] );
+			$response->setStatus( $status->hasMessage( 'adhoctranslation-content-too-long' ) ? 413 : 400 );
+			return $response;
 		}
 
 		return $this->getResponseFactory()->createJson( [

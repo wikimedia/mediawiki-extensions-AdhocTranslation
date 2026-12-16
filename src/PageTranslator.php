@@ -10,6 +10,8 @@ use MediaWiki\User\UserIdentity;
 use MWStake\MediaWiki\Component\DeeplTranslator\DeepLTranslator;
 use StatusValue;
 use Throwable;
+use Wikimedia\Message\MessageParam;
+use Wikimedia\Message\MessageValue;
 use Wikimedia\ObjectCache\WANObjectCache;
 
 class PageTranslator {
@@ -78,9 +80,33 @@ class PageTranslator {
 		}
 		$targets = $targetsStatus->getValue();
 
-		return $this->translator->translateText( $text, $targets['source'], $targets['target'], [
+		$status = $this->translator->translateText( $text, $targets['source'], $targets['target'], [
 			'formality' => $targets['formality'],
 		] );
+		if ( $this->isRequestTooLarge( $status ) ) {
+			return StatusValue::newFatal( 'adhoctranslation-content-too-long' );
+		}
+
+		return $status;
+	}
+
+	/**
+	 * DeepL responds with "413 Request Entity Too Large" if the request exceeds its size limit
+	 *
+	 * @param StatusValue $status
+	 * @return bool
+	 */
+	private function isRequestTooLarge( StatusValue $status ): bool {
+		foreach ( $status->getMessages( 'error' ) as $message ) {
+			if ( $message->getKey() !== 'http-bad-status' ) {
+				continue;
+			}
+			$httpCode = MessageValue::newFromSpecifier( $message )->getParams()[0] ?? null;
+			if ( $httpCode instanceof MessageParam && (int)$httpCode->getValue() === 413 ) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**

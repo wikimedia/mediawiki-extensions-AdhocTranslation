@@ -15,5 +15,6 @@
 	"adhoctranslation-ui-translated": "Message displayed when the translation has been successfully loaded.",
 	"adhoctranslation-ui-error": "Message displayed when the translation request fails.",
 	"adhoctranslation-ui-original": "Link text for showing the original, untranslated page content.",
-	"adhoctranslation-not-configured": "Error message when the translation service is not configured."
+	"adhoctranslation-not-configured": "Error message when the translation service is not configured.",
+	"adhoctranslation-content-too-long": "Error message displayed when the page content exceeds the size limit of the translation service."
 }
