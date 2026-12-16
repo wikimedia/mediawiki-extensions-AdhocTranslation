@@ -32,7 +32,8 @@
 				"adhoctranslation-ui-translating",
 				"adhoctranslation-ui-translated",
 				"adhoctranslation-ui-error",
-				"adhoctranslation-ui-original"
+				"adhoctranslation-ui-original",
+				"adhoctranslation-content-too-long"
 			],
 			"dependencies": [
 				"oojs-ui"
