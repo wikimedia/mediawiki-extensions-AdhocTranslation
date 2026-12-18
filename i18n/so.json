@@ -14,5 +14,6 @@
 	"adhoctranslation-ui-translated": "Mawduuca hoos lagu muujiyey si otomaatig ah ayaa loo turjumay",
 	"adhoctranslation-ui-error": "Khalad ayaa dhacay intii la turjumayay",
 	"adhoctranslation-ui-original": "Muuji qoraalka asalka ah",
-	"adhoctranslation-not-configured": "AdHocTranslation lama habayn"
+	"adhoctranslation-not-configured": "AdHocTranslation lama habayn",
+	"adhoctranslation-content-too-long": "Nuxurka boggani aad buu u dheer yahay in la turjumo"
 }
