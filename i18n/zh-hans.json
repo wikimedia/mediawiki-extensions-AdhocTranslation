@@ -14,5 +14,6 @@
 	"adhoctranslation-ui-translated": "下面展示的内容是经过自动翻译的",
 	"adhoctranslation-ui-error": "翻译时出错",
 	"adhoctranslation-ui-original": "显示原文",
-	"adhoctranslation-not-configured": "AdHocTranslation未配置"
+	"adhoctranslation-not-configured": "AdHocTranslation未配置",
+	"adhoctranslation-content-too-long": "本页内容过长，无法翻译"
 }
