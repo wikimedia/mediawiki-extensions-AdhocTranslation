@@ -15,5 +15,6 @@
 	"adhoctranslation-ui-translated": "لاندې ښودل شوې منځپانگه په خپلکاري ډول ژباړل شوې ده",
 	"adhoctranslation-ui-error": "د ژباړې پرمهال يوه تېروتنه رامنځته شوه",
 	"adhoctranslation-ui-original": "اصلي لیک ښودل",
-	"adhoctranslation-not-configured": "د AdHocTranslation ځانګړتیا تنځیم شوې نه ده."
+	"adhoctranslation-not-configured": "د AdHocTranslation ځانګړتیا تنځیم شوې نه ده.",
+	"adhoctranslation-content-too-long": "د دې مخ منځپانگه د ژباړلو لپاره ډېره اوږده ده"
 }
