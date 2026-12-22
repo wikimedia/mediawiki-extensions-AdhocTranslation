@@ -1,0 +1,19 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"adhoctranslation-desc": "صفحے دا ورتن آلا زبان وچ براہ راست ترجمہ",
+	"adhoctranslation-source-lang-not-supported": "زبان کوڈ $1 ذریعہ زبان دے طور تے سہارا کائنی ݙیندا",
+	"adhoctranslation-target-lang-not-supported": "زبان کوڈ $1 ہدف زبان دے طور تے سہارا کائنی ݙیندا",
+	"adhoctranslation-target-exists": "ہدف زبان وچ صفحہ پہلے موجود ہے",
+	"adhoctranslation-same-lang": "ذریعہ تے ہدف زباناں ہکو جہیاں ہِن",
+	"adhoctranslation-ca-translate": "میݙی زبان وچ ترجمہ کرو",
+	"adhoctranslation-ui-translating": "ترجمہ تھیندے...",
+	"adhoctranslation-ui-translated": "ہیٹھ ݙکھایا مواد خودکار ترجمہ تھیا",
+	"adhoctranslation-ui-error": "ترجمہ کرݨ ویلے غلطی تھئی",
+	"adhoctranslation-ui-original": "اصل متن ݙکھاؤ",
+	"adhoctranslation-not-configured": "AdHocTranslation ترتیب کائنی ݙتی ڳئی",
+	"adhoctranslation-content-too-long": "ایں صفحے دا مواد ترجمہ کرݨ کیتے ٻہوں لمبا ہے"
+}
