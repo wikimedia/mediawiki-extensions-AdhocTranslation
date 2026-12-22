@@ -17,5 +17,6 @@
 	"adhoctranslation-ui-translated": "아래 내용은 자동으로 번역되었습니다",
 	"adhoctranslation-ui-error": "번역 중 오류가 발생했습니다",
 	"adhoctranslation-ui-original": "원문 보기",
-	"adhoctranslation-not-configured": "AdHocTranslation이 구성되지 않았습니다"
+	"adhoctranslation-not-configured": "AdHocTranslation이 구성되지 않았습니다",
+	"adhoctranslation-content-too-long": "이 문서의 내용은 너무 길어서 번역할 수 없습니다"
 }
