@@ -17,5 +17,6 @@
 	"adhoctranslation-target-exists": "대상 언어로 된 문서가 이미 존재합니다",
 	"adhoctranslation-same-lang": "원본 언어와 대상 언어가 동일합니다",
 	"adhoctranslation-ui-translated": "아래 내용은 자동으로 번역되었습니다",
-	"adhoctranslation-not-configured": "AdHocTranslation이 구성되지 않았습니다"
+	"adhoctranslation-not-configured": "AdHocTranslation이 구성되지 않았습니다",
+	"adhoctranslation-content-too-long": "이 문서의 내용은 너무 길어서 번역할 수 없습니다"
 }
